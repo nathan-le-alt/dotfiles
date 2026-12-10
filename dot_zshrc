@@ -119,6 +119,7 @@ plugins=(
   copyfile
   copypath
   copybuffer
+  sudo
 )
 
 source $ZSH/oh-my-zsh.sh
@@ -171,7 +172,7 @@ alias rm="rm -i"
 # Update and cleanup
 alias supdate="sudo apt update && sudo apt upgrade && sudo apt dist-upgrade"
 alias ssupdate="sudo apt full-upgrade && sudo apt autoremove --purge && sudo apt clean"
-alias sintall="sudo apt install"
+alias sinstall="sudo apt install"
 alias sremove="sudo apt remove"
 
 # Proxychain
@@ -199,9 +200,9 @@ if [[ -z "$TMUX" && $- == *i* ]]; then
 
   case $choice in
     1) tmux attach || tmux new-session ;;
-    2) echo -n "Enter session name: "; read s_name; tmux new-session -s "$s_name" ;;
+    2) read -r "s_name?Enter session name: "; tmux new-session -s "${s_name:-main}" ;;
     3) clear ;;
-    *) echo "Invalid choice, launching default session..."; tmux attach || tmux -f ~/.config/tmux/.tmux.conf new-session ;;
+    *) echo "Invalid choice, launching default session..."; tmux attach || tmux new-session ;;
   esac
 fi
 
