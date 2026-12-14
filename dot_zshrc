@@ -14,28 +14,29 @@ eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 
 # --- [ FZF CONFIGURATION ] ---
 export FZF_DEFAULT_OPTS="
-  --info=inline-right 
-  --scroll-off=3 
-  --highlight-line 
-  --pointer='▌' 
-  --marker='┃' 
-  --prompt='> ' 
+  --info=inline-right
+  --scroll-off=3
+  --highlight-line
+  --pointer='┃'
+  --marker='│'
+  --prompt='> '
   --height=60%
-  --cycle 
-  --layout=reverse 
+  --cycle
+  --layout=reverse
   --border=rounded
   --wrap
   --wrap-sign='↳ '
+  --preview-window=right:50%:wrap:border-rounded
   --bind tab:down,shift-tab:up,ctrl-j:down,ctrl-k:up,ctrl-d:half-page-down,ctrl-u:half-page-up,alt-p:toggle-preview,ctrl-space:toggle,alt-k:preview-up,alt-j:preview-down,alt-u:preview-half-page-up,alt-d:preview-half-page-down,alt-g:preview-top,alt-G:preview-bottom
-  "
+"
 
-export FZF_CTRL_T_OPTS="--preview '$HOME/.local/bin/fzf-preview.sh {}' --preview-window=right:50%:wrap:border-rounded"
-export FZF_ALT_C_OPTS="--preview '$HOME/.local/bin/fzf-preview.sh {}' --preview-window=right:50%:wrap:border-rounded"
+export FZF_CTRL_T_OPTS="--preview '$HOME/.local/bin/fzf-preview.sh {}'"
+export FZF_ALT_C_OPTS="--preview '$HOME/.local/bin/fzf-preview.sh {}'"
 export FZF_CTRL_R_OPTS="--preview 'echo {}' --preview-window=down:3:wrap:border-rounded"
 
 zstyle ':fzf-tab:*' use-fzf-default-opts yes
 zstyle ':fzf-tab:*' continuous-trigger '/'
-# zstyle ':fzf-tab:*' fzf-flags --height=60% --preview-window=right:50%:wrap
+zstyle ':fzf-tab:*' fzf-flags --height=60%
 zstyle ':fzf-tab:complete:*:*' fzf-preview '$HOME/.local/bin/fzf-preview.sh ${(Q)realpath}'
 
 
@@ -172,7 +173,7 @@ alias rm="rm -i"
 # Update and cleanup
 alias supdate="sudo apt update && sudo apt upgrade && sudo apt dist-upgrade"
 alias ssupdate="sudo apt full-upgrade && sudo apt autoremove --purge && sudo apt clean"
-alias sinstall="sudo apt install"
+alias sinstall="sudo apt update && sudo apt install"
 alias sremove="sudo apt remove"
 
 # Proxychain
@@ -180,6 +181,9 @@ alias pc="proxychains4"
 
 # Task Manager
 alias top="btop"
+
+# Shared folder alias
+hash -d sfdir="/mnt/hgfs/VMWare Shared Folder"
 
 # --- [ PROMPT ENGINE ] ---
 # Apply OhMyPosh Themes
@@ -211,3 +215,8 @@ eval "$(zoxide init zsh)"
 
 # --- [ Load FZF Configuration] ---
 source <(fzf --zsh)
+
+# --- [ Fastfetch ] ---
+fastfetch
+
+setopt autocd
