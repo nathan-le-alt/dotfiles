@@ -191,6 +191,8 @@ eval "$(oh-my-posh init zsh --config ~/.config/ohmyposh/custom.omp.toml)"
 
 # --- [ KEYBINDINGS ] ---
 bindkey -s '^l' '^Uclear^M'
+bindkey '^H' backward-kill-word
+bindkey '^[[3;5~' kill-word
 
 # --- [ AUTOSTART TMUX ] ---
 # Start tmux automatically in interactive shells if not already inside a session
