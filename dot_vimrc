@@ -1,7 +1,7 @@
-" Set leader key
+" --- [Set leader key] ---
 let mapleader = " "
 
-" Settings ---
+" --- [Settings] ---
 set shortmess-=l
 set noshowmode        " hide mode text
 set encoding=UTF-8
@@ -46,10 +46,10 @@ if has('unnamedplus')
 else
   set clipboard=unnamed
 endif
-" End Settings +++
+" +++ [End Settings] +++
 
 
-" Customization ---
+" --- [Customization] ---
 augroup CustomHighlights
   autocmd!
 
@@ -94,10 +94,10 @@ augroup CustomHighlights
   " Completion Menu Selection
   autocmd ColorScheme * highlight CocMenuSel      guifg=#FFFFFF guibg=#04395E gui=bold
 augroup END
-" End Customization +++
+" +++ [End Customization] +++
 
 
-" Keybindings ---
+" --- [Keybindings] ---
 
 " Select entire file
 nnoremap gG ggVG
@@ -175,7 +175,7 @@ xnoremap p P
 " End Keybindings +++
 
 
-" Code Runner ---
+" --- [Code Runner] ---
 
 function! s:CloseOutput(src_buf, timer) abort
   " Only act if the source buffer really is gone
@@ -274,10 +274,10 @@ function! Runcode() abort
 endfunction
 
 nnoremap <silent> <leader>\ :call Runcode()<cr>
-" End CodeRunner+++
+" +++ [End CodeRunner] +++
 
 
-" Vim Plugins ---
+" --- [Vim Plugins] ---
 " Dynamic plugin directory based on the operating system
 if has("win32") || has("win64")
   call plug#begin('~/vimfiles/plugged')
@@ -356,4 +356,4 @@ for s:file in s:config_files
     execute 'source' fnameescape(s:path)
   endif
 endfor
-" End Load Plugins Configurations +++
+" +++ [End Load Plugins Configurations] +++
