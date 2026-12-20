@@ -134,19 +134,19 @@ nnoremap <silent><c-left> :vertical resize -2<cr>
 nnoremap <silent><c-right> :vertical resize +2<cr>
 
 " Scrolling documentation (CoC floating windows)
-nnoremap <silent><nowait><expr> <c-f> exists('*coc#float#has_scroll') ? coc#float#scroll(1) : "\<c-f>"
-nnoremap <silent><nowait><expr> <c-b> exists('*coc#float#has_scroll') ? coc#float#scroll(0) : "\<c-b>"
-inoremap <silent><nowait><expr> <c-f> exists('*coc#float#has_scroll') ? "\<c-r>=coc#float#scroll(1)\<cr>" : "\<right>"
-inoremap <silent><nowait><expr> <c-b> exists('*coc#float#has_scroll') ? "\<c-r>=coc#float#scroll(0)\<cr>" : "\<left>"
-vnoremap <silent><nowait><expr> <c-f> exists('*coc#float#has_scroll') ? coc#float#scroll(1) : "\<c-f>"
-vnoremap <silent><nowait><expr> <c-b> exists('*coc#float#has_scroll') ? coc#float#scroll(0) : "\<c-b>"
+nnoremap <silent><nowait><expr> <c-f> exists('*coc#float#has_scroll') && coc#float#has_scroll() ? coc#float#scroll(1) : "\<c-f>"
+nnoremap <silent><nowait><expr> <c-b> exists('*coc#float#has_scroll') && coc#float#has_scroll() ? coc#float#scroll(0) : "\<c-b>"
+inoremap <silent><nowait><expr> <c-f> exists('*coc#float#has_scroll') && coc#float#has_scroll() ? "\<c-r>=coc#float#scroll(1)\<cr>" : "\<right>"
+inoremap <silent><nowait><expr> <c-b> exists('*coc#float#has_scroll') && coc#float#has_scroll() ? "\<c-r>=coc#float#scroll(0)\<cr>" : "\<left>"
+vnoremap <silent><nowait><expr> <c-f> exists('*coc#float#has_scroll') && coc#float#has_scroll() ? coc#float#scroll(1) : "\<c-f>"
+vnoremap <silent><nowait><expr> <c-b> exists('*coc#float#has_scroll') && coc#float#has_scroll() ? coc#float#scroll(0) : "\<c-b>"
 
-nnoremap <silent><nowait><expr> <c-d> exists('*coc#float#has_scroll') ? coc#float#scroll(1, 1) : "\<c-d>"
-nnoremap <silent><nowait><expr> <c-u> exists('*coc#float#has_scroll') ? coc#float#scroll(0, 1) : "\<c-u>"
-inoremap <silent><nowait><expr> <c-d> exists('*coc#float#has_scroll') ? "\<c-r>=coc#float#scroll(1, 1)\<cr>" : "\<c-d>"
-inoremap <silent><nowait><expr> <c-u> exists('*coc#float#has_scroll') ? "\<c-r>=coc#float#scroll(0, 1)\<cr>" : "\<c-u>"
-vnoremap <silent><nowait><expr> <c-d> exists('*coc#float#has_scroll') ? coc#float#scroll(1, 1) : "\<c-d>"
-vnoremap <silent><nowait><expr> <c-u> exists('*coc#float#has_scroll') ? coc#float#scroll(0, 1) : "\<c-u>"
+nnoremap <silent><nowait><expr> <c-d> exists('*coc#float#has_scroll') && coc#float#has_scroll() ? coc#float#scroll(1, 1) : "\<c-d>"
+nnoremap <silent><nowait><expr> <c-u> exists('*coc#float#has_scroll') && coc#float#has_scroll() ? coc#float#scroll(0, 1) : "\<c-u>"
+inoremap <silent><nowait><expr> <c-d> exists('*coc#float#has_scroll') && coc#float#has_scroll() ? "\<c-r>=coc#float#scroll(1, 1)\<cr>" : "\<c-d>"
+inoremap <silent><nowait><expr> <c-u> exists('*coc#float#has_scroll') && coc#float#has_scroll() ? "\<c-r>=coc#float#scroll(0, 1)\<cr>" : "\<c-u>"
+vnoremap <silent><nowait><expr> <c-d> exists('*coc#float#has_scroll') && coc#float#has_scroll() ? coc#float#scroll(1, 1) : "\<c-d>"
+vnoremap <silent><nowait><expr> <c-u> exists('*coc#float#has_scroll') && coc#float#has_scroll() ? coc#float#scroll(0, 1) : "\<c-u>"
 
 " Close a buffer
 nnoremap <silent><leader>w :bd<cr>
