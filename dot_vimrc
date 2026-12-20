@@ -36,7 +36,7 @@ set smartcase
 set scrolloff=8
 
 " Performance and behavior
-set nohidden    
+set hidden    
 set updatetime=500
 set nobackup 
 " set noswapfile
@@ -107,7 +107,7 @@ nnoremap <leader>y "+y
 vnoremap <leader>y "+y
 
 " Stop highlight when pressing enter
-nnoremap <silent> <cr> :nohlsearch<cr><cr>
+nnoremap <silent> <expr> <cr> (&buftype ==# '' ? ':nohlsearch<cr><cr>' : '<cr>')
 
 " Cycle between buffers
 function! SafeBufSwitch(cmd) abort
@@ -134,19 +134,19 @@ nnoremap <silent><c-left> :vertical resize -2<cr>
 nnoremap <silent><c-right> :vertical resize +2<cr>
 
 " Scrolling documentation (CoC floating windows)
-nnoremap <silent><nowait><expr> <c-f> coc#float#has_scroll() ? coc#float#scroll(1) : "\<c-f>"
-nnoremap <silent><nowait><expr> <c-b> coc#float#has_scroll() ? coc#float#scroll(0) : "\<c-b>"
-inoremap <silent><nowait><expr> <c-f> coc#float#has_scroll() ? "\<c-r>=coc#float#scroll(1)\<cr>" : "\<right>"
-inoremap <silent><nowait><expr> <c-b> coc#float#has_scroll() ? "\<c-r>=coc#float#scroll(0)\<cr>" : "\<left>"
-vnoremap <silent><nowait><expr> <c-f> coc#float#has_scroll() ? coc#float#scroll(1) : "\<c-f>"
-vnoremap <silent><nowait><expr> <c-b> coc#float#has_scroll() ? coc#float#scroll(0) : "\<c-b>"
+nnoremap <silent><nowait><expr> <c-f> exists('*coc#float#has_scroll') ? coc#float#scroll(1) : "\<c-f>"
+nnoremap <silent><nowait><expr> <c-b> exists('*coc#float#has_scroll') ? coc#float#scroll(0) : "\<c-b>"
+inoremap <silent><nowait><expr> <c-f> exists('*coc#float#has_scroll') ? "\<c-r>=coc#float#scroll(1)\<cr>" : "\<right>"
+inoremap <silent><nowait><expr> <c-b> exists('*coc#float#has_scroll') ? "\<c-r>=coc#float#scroll(0)\<cr>" : "\<left>"
+vnoremap <silent><nowait><expr> <c-f> exists('*coc#float#has_scroll') ? coc#float#scroll(1) : "\<c-f>"
+vnoremap <silent><nowait><expr> <c-b> exists('*coc#float#has_scroll') ? coc#float#scroll(0) : "\<c-b>"
 
-nnoremap <silent><nowait><expr> <c-d> coc#float#has_scroll() ? coc#float#scroll(1, 1) : "\<c-d>"
-nnoremap <silent><nowait><expr> <c-u> coc#float#has_scroll() ? coc#float#scroll(0, 1) : "\<c-u>"
-inoremap <silent><nowait><expr> <c-d> coc#float#has_scroll() ? "\<c-r>=coc#float#scroll(1, 1)\<cr>" : "\<c-d>"
-inoremap <silent><nowait><expr> <c-u> coc#float#has_scroll() ? "\<c-r>=coc#float#scroll(0, 1)\<cr>" : "\<c-u>"
-vnoremap <silent><nowait><expr> <c-d> coc#float#has_scroll() ? coc#float#scroll(1, 1) : "\<c-d>"
-vnoremap <silent><nowait><expr> <c-u> coc#float#has_scroll() ? coc#float#scroll(0, 1) : "\<c-u>"
+nnoremap <silent><nowait><expr> <c-d> exists('*coc#float#has_scroll') ? coc#float#scroll(1, 1) : "\<c-d>"
+nnoremap <silent><nowait><expr> <c-u> exists('*coc#float#has_scroll') ? coc#float#scroll(0, 1) : "\<c-u>"
+inoremap <silent><nowait><expr> <c-d> exists('*coc#float#has_scroll') ? "\<c-r>=coc#float#scroll(1, 1)\<cr>" : "\<c-d>"
+inoremap <silent><nowait><expr> <c-u> exists('*coc#float#has_scroll') ? "\<c-r>=coc#float#scroll(0, 1)\<cr>" : "\<c-u>"
+vnoremap <silent><nowait><expr> <c-d> exists('*coc#float#has_scroll') ? coc#float#scroll(1, 1) : "\<c-d>"
+vnoremap <silent><nowait><expr> <c-u> exists('*coc#float#has_scroll') ? coc#float#scroll(0, 1) : "\<c-u>"
 
 " Close a buffer
 nnoremap <silent><leader>w :bd<cr>
@@ -241,10 +241,14 @@ function! Runcode() abort
     endif
   elseif l:filetype ==# 'c'
     if has('win32') || has('win64')
-      let l:vcvars = '"C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Auxiliary\Build\vcvars64.bat"'
-      let l:cmd = 'cmd.exe /c "' . l:vcvars . ' >nul && clang "' . l:file . '" -o "' . l:output . '.exe" && "' . l:output . '.exe"'
+      let l:vcvars = trim(system('for /f "usebackq tokens=*" %i in (`"C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do @echo %i\VC\Auxiliary\Build\vcvars64.bat'))
+      if empty(l:vcvars) || !filereadable(l:vcvars)
+        let l:vcvars = 'C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Auxiliary\Build\vcvars64.bat'
+      endif
+      let l:cmd = 'cmd.exe /c ""' . l:vcvars . '" >nul && clang "' . l:file . '" -o "' . l:output . '.exe" && "' . l:output . '.exe""'
     else
-      let l:cmd = ['sh', '-c', 'clang "$1" -o "$2" && "$2"', 'sh', l:file, l:output] "replace bash with sh
+      " replace bash with sh
+      let l:cmd = ['sh', '-c', 'clang "$1" -o "$2" && "$2"', 'sh', l:file, l:output]
     endif
   elseif l:filetype ==# 'javascript'
     let l:cmd = ['node', l:file]
@@ -263,13 +267,7 @@ function! Runcode() abort
 
 
   botright split | resize 15
-  if exists('+winfixbuf')
-    setlocal nowinfixbuf
-  endif
   call term_start(l:cmd, {'curwin': 1, 'term_name': 'Output'})
-  if exists('+winfixbuf')
-    setlocal winfixbuf
-  endif
   " call win_gotoid(l:curr_win) move the cursor to this buffer
 endfunction
 
@@ -321,7 +319,6 @@ colorscheme jellybeans
 " Vim Plugins Configurations ---
 let g:vim_json_conceal = 0
 let g:markdown_conceal = 0
-let g:markdown_conceal_string = 0
 
 let g:python_highlight_all = 1
 " End Vim Plugins Configurations +++
