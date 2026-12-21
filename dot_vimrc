@@ -310,6 +310,10 @@ Plug 'tpope/vim-surround'
 
 " Git plugins
 Plug 'airblade/vim-gitgutter'
+
+" Entertainment
+Plug 'MeF0504/vim-pets'
+
 call plug#end()
 
 " Set colorscheme
@@ -346,6 +350,7 @@ let s:config_files = [
       \ 'coc-format.vim',
       \ 'nerdtree.vim',
       \ 'coc-extensions.vim',
+      \ 'vim-pets.vim'
       \ ]
 
 for s:file in s:config_files
