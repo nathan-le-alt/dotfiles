@@ -149,7 +149,7 @@ vnoremap <silent><nowait><expr> <c-d> exists('*coc#float#has_scroll') && coc#flo
 vnoremap <silent><nowait><expr> <c-u> exists('*coc#float#has_scroll') && coc#float#has_scroll() ? coc#float#scroll(0, 1) : "\<c-u>"
 
 " Close a buffer
-nnoremap <silent><leader>w :bd<cr>
+nnoremap <silent><leader>w :Bdelete<CR>
 
 " Splitting buffers
 nnoremap sh :split<cr>
@@ -299,6 +299,7 @@ Plug 'honza/vim-snippets'
 Plug 'mg979/vim-visual-multi', {'branch': 'master'}
 "Plug 'heavenshell/vim-jsdoc', {'do': 'make install'} Unix only
 Plug 'preservim/nerdtree'
+Plug 'moll/vim-bbye'
 
 " Language server
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
