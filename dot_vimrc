@@ -8,7 +8,7 @@ set encoding=UTF-8
 syntax on        
 set number        
 " set relativenumber  
-set mouse=a
+set mouse=
 set cursorline      
 set showcmd          
 " set spell spelllang=en_us
@@ -112,7 +112,7 @@ nnoremap <silent> <expr> <cr> (&buftype ==# '' ? ':nohlsearch<cr><cr>' : '<cr>')
 " Cycle between buffers
 function! SafeBufSwitch(cmd) abort
   if &buftype ==# 'terminal'
-    echo '[code runner] Switch to the source file first!'
+    echohl ErrorMsg | echo 'Switch to the source file first!' | echohl None
     return
   endif
   execute a:cmd
@@ -174,6 +174,20 @@ nnoremap <leader>dd dd
 xnoremap p P
 " End Keybindings +++
 
+" --- [Jump buffer] ---
+function! GoToListedBuffer(n)
+  let l:listed = filter(range(1, bufnr('$')), 'buflisted(v:val)')
+  if a:n <= len(l:listed)
+    execute 'buffer ' . l:listed[a:n - 1]
+  else
+    echohl ErrorMsg | echo 'No listed buffer at position ' . a:n | echohl None
+  endif
+endfunction
+
+for i in range(1, 9)
+  execute 'nnoremap <Esc>[' . (48 + i) . ';5u :call GoToListedBuffer(' . i . ')<CR>'
+endfor
+
 
 " --- [Code Runner] ---
 
@@ -201,7 +215,7 @@ function! Runcode() abort
   if &buftype ==# 'terminal'
     " Called from the output terminal: re-run the last source buffer
     if !exists('g:runcode_src_buf') || !bufexists(g:runcode_src_buf)
-      echo '[code runner] No source file has been run yet!'
+      echo ErrorMsg | echo 'No source file has been run yet!' | echohl None
       return
     endif
     let l:src_buf = g:runcode_src_buf
@@ -255,7 +269,7 @@ function! Runcode() abort
   elseif l:filetype ==# 'java'
     let l:cmd = ['java', l:file]
   else
-    echo '[code runner] No run command set for filetype: ' . l:filetype
+    echo ErrorMsg | echo 'No run command set for filetype: ' . l:filetype | echohl None
     return
   endif
 
