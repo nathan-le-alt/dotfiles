@@ -39,7 +39,7 @@ set scrolloff=8
 set hidden    
 set updatetime=500
 set nobackup 
-set noswapfile
+" set noswapfile
 
 if has('unnamedplus')
   set clipboard=unnamedplus
@@ -151,7 +151,7 @@ vnoremap <silent><nowait><expr> <c-u> exists('*coc#float#has_scroll') && coc#flo
 nnoremap <silent>bw :Bdelete<CR>
 
 " Close all buffers
-nnoremap <silent> ba :bufdo if &filetype !=# 'nerdtree' \| bd \| endif<CR>
+nnoremap <silent> ba :bufdo if &filetype !=# 'nerdtree' \| Bdelete \| endif<CR>
 
 " Splitting buffers
 nnoremap sh :split<cr>
@@ -184,7 +184,7 @@ function! CloseOtherBuffersKeepNerdTree()
   let l:current = bufnr('%')
   for l:buf in getbufinfo({'buflisted': 1})
     if l:buf.bufnr != l:current && getbufvar(l:buf.bufnr, '&filetype') !=# 'nerdtree'
-      execute 'bdelete ' . l:buf.bufnr
+      execute 'Bdelete ' . l:buf.bufnr
     endif
   endfor
 endfunction
