@@ -39,7 +39,7 @@ set scrolloff=8
 set hidden    
 set updatetime=500
 set nobackup 
-" set noswapfile
+set noswapfile
 
 if has('unnamedplus')
   set clipboard=unnamedplus
@@ -333,8 +333,11 @@ Plug 'ap/vim-css-color'
 Plug 'honza/vim-snippets'
 Plug 'mg979/vim-visual-multi', {'branch': 'master'}
 "Plug 'heavenshell/vim-jsdoc', {'do': 'make install'} Unix only
-Plug 'preservim/nerdtree'
 Plug 'moll/vim-bbye'
+
+" NerdTree
+Plug 'preservim/nerdtree'
+Plug 'PhilRunninger/nerdtree-visual-selection'
 
 " Language server
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
