@@ -98,9 +98,11 @@ augroup END
 
 
 " --- [Keybindings] ---
+" Close all buffers
+nnoremap <silent> ba :bufdo if &filetype !=# 'nerdtree' \| bd \| endif<CR>
 
 " Select entire file
-nnoremap gG ggVG
+nnoremap <silent> gG ggVG
 
 " Copy to clipboard
 nnoremap <leader>y "+y
@@ -174,8 +176,25 @@ nnoremap <leader>dd dd
 xnoremap p P
 " End Keybindings +++
 
+" --- [Close Other Buffers Except NerdTree] ---
+function! CloseOtherBuffersKeepNerdTree()
+  if &filetype ==# 'nerdtree'
+    return
+  endif
+  let l:current = bufnr('%')
+  for l:buf in getbufinfo({'buflisted': 1})
+    if l:buf.bufnr != l:current && getbufvar(l:buf.bufnr, '&filetype') !=# 'nerdtree'
+      execute 'bdelete ' . l:buf.bufnr
+    endif
+  endfor
+endfunction
+
+nnoremap <silent> bo :call CloseOtherBuffersKeepNerdTree()<CR>
+
+" +++ [Close Other Buffers Except NerdTree] +++
+
 " --- [Jump Buffer] ---
-"
+
 function! GoToListedBuffer(n)
   let l:listed = filter(range(1, bufnr('$')), 'buflisted(v:val)')
   if a:n <= len(l:listed)
