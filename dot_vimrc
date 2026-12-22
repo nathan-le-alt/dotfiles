@@ -174,7 +174,8 @@ nnoremap <leader>dd dd
 xnoremap p P
 " End Keybindings +++
 
-" --- [Jump buffer] ---
+" --- [Jump Buffer] ---
+"
 function! GoToListedBuffer(n)
   let l:listed = filter(range(1, bufnr('$')), 'buflisted(v:val)')
   if a:n <= len(l:listed)
@@ -187,6 +188,7 @@ endfunction
 for i in range(1, 9)
   execute 'nnoremap <Esc>[' . (48 + i) . ';5u :call GoToListedBuffer(' . i . ')<CR>'
 endfor
+" +++ [End of Jump Buffer] +++
 
 
 " --- [Code Runner] ---
@@ -325,9 +327,6 @@ Plug 'tpope/vim-surround'
 " Git plugins
 Plug 'airblade/vim-gitgutter'
 
-" Entertainment
-Plug 'MeF0504/vim-pets'
-
 call plug#end()
 
 " Set colorscheme
@@ -364,7 +363,6 @@ let s:config_files = [
       \ 'coc-format.vim',
       \ 'nerdtree.vim',
       \ 'coc-extensions.vim',
-      \ 'vim-pets.vim'
       \ ]
 
 for s:file in s:config_files
