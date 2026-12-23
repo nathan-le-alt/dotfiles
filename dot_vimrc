@@ -176,7 +176,22 @@ nnoremap <leader>dd dd
 xnoremap p P
 " End Keybindings +++
 
-" --- [Close Other Buffers Except NerdTree] ---
+" --- [Close All Buffers] ---
+function! CloseAllBuffersKeepNerdTree()
+  if &filetype ==# 'nerdtree'
+    return
+  endif
+  for l:buf in getbufinfo({'buflisted': 1})
+    if getbufvar(l:buf.bufnr, '&filetype') !=# 'nerdtree'
+      execute 'Bdelete ' . l:buf.bufnr
+    endif
+  endfor
+endfunction
+
+nnoremap <silent><leader>ba :call CloseAllBuffersKeepNerdTree()<CR>
+" +++ [Close All Buffers] +++
+
+" --- [Close Other Buffers Except Current One] ---
 function! CloseOtherBuffersKeepNerdTree()
   if &filetype ==# 'nerdtree'
     return
@@ -189,7 +204,7 @@ function! CloseOtherBuffersKeepNerdTree()
   endfor
 endfunction
 
-nnoremap <silent> bo :call CloseOtherBuffersKeepNerdTree()<CR>
+nnoremap <silent><leader>bo :call CloseOtherBuffersKeepNerdTree()<CR>
 
 " +++ [Close Other Buffers Except NerdTree] +++
 
