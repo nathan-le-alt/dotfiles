@@ -346,6 +346,7 @@ function! Runcode() abort
 
   belowright split | resize 15
   call term_start(l:cmd, {'curwin': 1, 'term_name': 'Output'})
+  setlocal nobuflisted
   call s:ProtectOutputBuffer()
   " call win_gotoid(l:curr_win) move the cursor to this buffer
 endfunction
