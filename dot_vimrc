@@ -148,7 +148,15 @@ vnoremap <silent><nowait><expr> <c-d> exists('*coc#float#has_scroll') && coc#flo
 vnoremap <silent><nowait><expr> <c-u> exists('*coc#float#has_scroll') && coc#float#has_scroll() ? coc#float#scroll(0, 1) : "\<c-u>"
 
 " Close a buffer
-nnoremap <silent><leader>bw :Bdelete<CR>
+function! SafeBdelete() abort
+  if &buftype ==# 'terminal'
+    echohl ErrorMsg | echomsg 'Use :q to close the Output window!' | echohl None
+    return
+  endif
+  Bdelete
+endfunction
+
+nnoremap <silent> <leader>bw :call SafeBdelete()<CR>
 
 
 " Splitting buffers
@@ -224,6 +232,28 @@ endfor
 
 
 " --- [Code Runner] ---
+
+function! s:WarnUseQuit(timer) abort
+  echohl ErrorMsg | echomsg 'Use :q to close the Output window!' | echohl None
+endfunction
+
+function! s:BlockCloseCmd(cmd) abort
+  if getcmdtype() ==# ':' && getcmdline() =~# '^\s*' . a:cmd . '\>!\?\s*$'
+    call timer_start(0, function('s:WarnUseQuit'))
+    return "\<C-c>"
+  endif
+  return a:cmd
+endfunction
+
+function! s:ProtectOutputBuffer() abort
+  let l:sid = expand('<SID>')
+  for l:cmd in ['Bdelete', 'Bwipeout', 'bd', 'bdelete', 'bw', 'bwipeout', 'bun', 'bunload']
+    execute printf(
+          \ 'cnoreabbrev <expr> <buffer> %s %sBlockCloseCmd(''%s'')',
+          \ l:cmd, l:sid, l:cmd
+          \ )
+  endfor
+endfunction
 
 function! s:CloseOutput(src_buf, timer) abort
   " Only act if the source buffer really is gone
@@ -314,8 +344,9 @@ function! Runcode() abort
   endfor
 
 
-  botright split | resize 15
+  belowright split | resize 15
   call term_start(l:cmd, {'curwin': 1, 'term_name': 'Output'})
+  call s:ProtectOutputBuffer()
   " call win_gotoid(l:curr_win) move the cursor to this buffer
 endfunction
 
