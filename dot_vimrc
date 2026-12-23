@@ -148,10 +148,8 @@ vnoremap <silent><nowait><expr> <c-d> exists('*coc#float#has_scroll') && coc#flo
 vnoremap <silent><nowait><expr> <c-u> exists('*coc#float#has_scroll') && coc#float#has_scroll() ? coc#float#scroll(0, 1) : "\<c-u>"
 
 " Close a buffer
-nnoremap <silent>bw :Bdelete<CR>
+nnoremap <silent><leader>bw :Bdelete<CR>
 
-" Close all buffers
-nnoremap <silent> ba :bufdo if &filetype !=# 'nerdtree' \| Bdelete \| endif<CR>
 
 " Splitting buffers
 nnoremap sh :split<cr>
