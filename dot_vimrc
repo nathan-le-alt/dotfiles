@@ -450,4 +450,13 @@ augroup PreventNERDTreeBufferSwap
         \ | let buf = bufnr() | buffer# | execute "normal! \<C-W>w" | execute 'buffer' . buf
         \ | endif
 augroup END
+
+
+augroup SmartFolding
+  autocmd!
+  autocmd FileType python,yaml setlocal foldmethod=indent
+  autocmd FileType c,cpp,javascript,html setlocal foldmethod=syntax
+  autocmd FileType vim,sh setlocal foldmethod=marker
+  autocmd FileType markdown setlocal foldmethod=expr
+augroup END
 " +++ [End of Autocmd] +++
